@@ -4,6 +4,7 @@ import AuthLayout from "../components/AuthLayout";
 import Input from '../../../components/common/Input';
 import Button from '../../../components/common/Button';
 import { Link } from "react-router";
+import SignUpImage from '../../../assets/signUp.svg';
 
 interface SignUpFormValues {
     fullName: string;
@@ -20,7 +21,7 @@ const SignUp: React.FC = () => {
         confirmPassword: Yup.string().required('Confirm Password is required')
     });
     return (
-        <AuthLayout>
+        <AuthLayout image={SignUpImage}>
             <h1 className="text-3xl text-text-primary font-bold mb-15">Create your account</h1>
             <h3 className="text-lg text-text-secondary mb-30">Sign up to continue learning and collaborating.</h3>
             <Formik<SignUpFormValues>
@@ -39,7 +40,7 @@ const SignUp: React.FC = () => {
                         <Input value={values.confirmPassword} onChange={handleChange} name="confirmPassword" label="Confirm Password" placeholder="Enter your password" error={touched.confirmPassword && errors.confirmPassword ? errors.confirmPassword : undefined} />
                         <Button type="submit" label='Create Account' />
                         <div className='flex flex-row justify-center mt-10'>
-                            <div>Already SignIn User? <Link to="/signin" className="text-brand-700 text-sm hover:underline font-bold">SignIn Here</Link></div>
+                            <div>Already SignIn User? <Link to="/" className="text-brand-700 text-sm hover:underline font-bold">SignIn Here</Link></div>
                         </div>
                     </Form>
                 )}

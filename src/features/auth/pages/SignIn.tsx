@@ -5,6 +5,7 @@ import Input from '../../../components/common/Input';
 import Button from '../../../components/common/Button';
 import CheckBox from '../../../components/common/CheckBox';
 import { Link } from "react-router";
+import SignInImage from '../../../assets/signIn.svg';
 
 interface SignInFormValues {
     email: string;
@@ -21,7 +22,7 @@ const SignIn: React.FC = () => {
             .required('Password is required')
     });
     return (
-        <AuthLayout>
+        <AuthLayout image={SignInImage}>
             <h1 className="text-3xl text-text-primary font-bold mb-15">Welcome back!</h1>
             <h3 className="text-lg text-text-secondary mb-40">Sign in to continue learning and collaborating.</h3>
             <Formik<SignInFormValues>

@@ -39,7 +39,7 @@ const Input: React.FC<InputProps> = ({
         onChange={onChange}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        className={`w-full border border-brand-600 rounded py-10 px-4 focus:outline-none focus:ring-0 focus:ring-brand-500 ${InputClassName} ${error ? 'border-red-500' : 'border-gray-300'}`}
+        className={`w-full border border-brand-600 rounded py-10 px-4 focus:outline-none focus:ring-0 focus:ring-brand-500 ${InputClassName} ${error ? 'border-red-500' : 'border-brand-100 hover:border-brand-700'}`}
       />
       {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
     </div>

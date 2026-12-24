@@ -27,7 +27,7 @@ const SignIn: React.FC = () => {
             <Formik<SignInFormValues>
                 initialValues={{ email: '', password: '', rememberMe: false }}
                 validationSchema={SignupSchema}
-                validateOnChange={false}
+                validateOnChange={true}
                 onSubmit={(values) => {
                     console.log(values);
                 }

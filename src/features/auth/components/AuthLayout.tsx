@@ -8,7 +8,6 @@ const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <h1 className="text-white text-4xl font-normal">DevSphere</h1>
           <img src={WelcomeImage} alt="" className="h-full w-full object-contain" />
         </div>
-
         <div className="w-full flex-1 px-50 py-30 flex flex-col bg-app  items-center">
           {children}
         </div>

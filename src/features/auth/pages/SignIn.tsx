@@ -4,6 +4,7 @@ import AuthLayout from "../components/AuthLayout";
 import Input from '../../../components/common/Input';
 import Button from '../../../components/common/Button';
 import CheckBox from '../../../components/common/CheckBox';
+import { Link } from "react-router";
 
 interface SignInFormValues {
     email: string;
@@ -47,7 +48,7 @@ const SignIn: React.FC = () => {
                         </div>
                         <Button type="submit" className='mt-15' label='SignIn' />
                         <div className='flex flex-row justify-center mt-15'>
-                            <div>Not Registered? <a href="/signup" className="text-brand-700 text-sm hover:underline font-bold">Create an account</a></div>
+                            <div>Not Registered? <Link to="/signup" className="text-brand-700 text-sm hover:underline font-bold">Create an account</Link></div>
                         </div>
                     </Form>
                 )}

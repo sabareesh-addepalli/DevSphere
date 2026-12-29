@@ -6,7 +6,17 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+    apply: 'serve'
   },
   plugins: [react(), tailwindcss()],
+  server: {
+    port: 3001,
+    strictPort: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3000',
+        changeOrigin: true
+      }
+    }
+  },
 })

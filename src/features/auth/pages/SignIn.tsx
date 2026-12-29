@@ -6,6 +6,10 @@ import Button from '../../../components/common/Button';
 import CheckBox from '../../../components/common/CheckBox';
 import { Link } from "react-router";
 import SignInImage from '../../../assets/signIn.svg';
+import { signInUser } from '../../../services/auth.service';
+import {LoadingContext} from "../../../app/providers/loading.provider";
+import { useContext } from 'react';
+import { ToasterContext } from '../../../app/providers/toaster.provider';
 
 interface SignInFormValues {
     email: string;
@@ -14,23 +18,40 @@ interface SignInFormValues {
 }
 
 const SignIn: React.FC = () => {
-    const SignupSchema = Yup.object().shape({
+    const { setIsLoading } = useContext(LoadingContext);
+    const {showToast} =useContext(ToasterContext)
+    const SigninSchema = Yup.object().shape({
         email: Yup.string()
             .email('Email is invalid')
             .required('Email is required'),
         password: Yup.string()
             .required('Password is required')
     });
+
+    const signIn = async (userData: SignInFormValues) => {
+        try {
+            setIsLoading(true);
+            const response = await signInUser(userData);
+            setIsLoading(false);
+            showToast("","User signed in successfully","info")
+            console.log('User signed in successfully:', response);
+        } catch (error: any) {
+            console.error('Error signing in user:', error);
+            setIsLoading(false);
+            throw error;
+        }
+    };
     return (
         <AuthLayout image={SignInImage}>
             <h1 className="text-3xl text-text-primary font-bold mb-15">Welcome back!</h1>
             <h3 className="text-lg text-text-secondary mb-40">Sign in to continue learning and collaborating.</h3>
             <Formik<SignInFormValues>
                 initialValues={{ email: '', password: '', rememberMe: false }}
-                validationSchema={SignupSchema}
+                validationSchema={SigninSchema}
                 validateOnChange={true}
                 onSubmit={(values) => {
                     console.log(values);
+                    signIn(values)
                 }
                 }
             >
